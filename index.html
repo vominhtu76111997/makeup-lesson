@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mai Hồng Ngọc — Makeup Artistry Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0b09;--bg2:#181210;--card:#1c1714;--card-hover:#231e1a;
+  --text:#e8ddd3;--text-dim:#9a8e83;--text-bright:#fff;
+  --accent:#c4756e;--accent2:#d4a574;--gold:#c9a96e;
+  --rose:#8b4049;--rose-light:#c4756e40;
+  --border:#2e2621;--border-light:#3a322c;
+  --glow:0 0 40px rgba(196,117,110,.12);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(139,64,73,.15),transparent 70%),radial-gradient(ellipse 60% 50% at 30% 80%,rgba(196,117,110,.08),transparent)}
+.hero::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(201,169,110,.03) 60deg,transparent 120deg);animation:heroSpin 30s linear infinite}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+
+.hero-line{width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin-bottom:32px;animation:fadeDown .8s ease-out}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-label{font-family:'DM Sans';font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;animation:fadeUp .8s ease-out .2s both;position:relative;z-index:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,8vw,80px);color:var(--text-bright);line-height:1.1;margin-bottom:8px;animation:fadeUp 1s ease-out .3s both;position:relative;z-index:1}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,26px);font-weight:400;font-style:italic;color:var(--accent2);margin-bottom:28px;animation:fadeUp 1s ease-out .5s both;position:relative;z-index:1}
+
+.hero p{font-size:15px;color:var(--text-dim);max-width:520px;animation:fadeUp 1s ease-out .6s both;position:relative;z-index:1;line-height:1.8}
+
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px;animation:fadeUp 1s ease-out .8s both;position:relative;z-index:1}
+.hero-tags span{padding:6px 16px;border:1px solid var(--border-light);border-radius:100px;font-size:12px;color:var(--text-dim);letter-spacing:.5px;backdrop-filter:blur(4px);background:rgba(255,255,255,.02)}
+
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-dim);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:pulse 2s ease-in-out infinite}
+.hero-scroll::after{content:'';width:1px;height:32px;background:linear-gradient(var(--text-dim),transparent)}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ─── NAV ─── */
+nav{position:sticky;top:0;z-index:100;background:rgba(15,11,9,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 8px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{height:0}
+nav a{display:inline-block;padding:16px 14px;font-size:12px;letter-spacing:.5px;color:var(--text-dim);text-decoration:none;font-weight:500;transition:.3s;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent)}
+nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ─── CONTAINER ─── */
+.container{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+
+/* ─── PHASE DIVIDER ─── */
+.phase{display:flex;align-items:center;gap:16px;margin:48px 0 24px;animation:fadeUp .6s ease-out both}
+.phase-line{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent)}
+.phase-label{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+
+/* ─── CHAPTER ─── */
+.chapter{margin:20px 0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:all .4s;animation:fadeUp .6s ease-out both}
+.chapter:hover{border-color:var(--border-light);box-shadow:var(--glow)}
+
+.ch-head{padding:24px;cursor:pointer;display:flex;align-items:center;gap:18px;transition:background .3s;user-select:none}
+.ch-head:hover{background:var(--card-hover)}
+
+.ch-num{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;flex-shrink:0;box-shadow:0 4px 16px rgba(139,64,73,.3)}
+
+.ch-info{flex:1;min-width:0}
+.ch-info h3{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--text-bright);margin-bottom:4px}
+.ch-info p{font-size:13px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.ch-arrow{font-size:20px;color:var(--text-dim);transition:transform .4s cubic-bezier(.4,0,.2,1);flex-shrink:0}
+.chapter.open .ch-arrow{transform:rotate(180deg);color:var(--accent)}
+
+.ch-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);padding:0 24px}
+.chapter.open .ch-body{max-height:8000px;padding:0 24px 28px;border-top:1px solid var(--border)}
+
+/* ─── SECTIONS INSIDE ─── */
+.sec{margin:22px 0 0}
+.sec h4{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec h4::before{content:'';width:16px;height:1px;background:var(--accent2)}
+.sec p{margin-bottom:8px;font-size:14.5px}
+.sec ul{padding-left:0;list-style:none}
+.sec li{position:relative;padding-left:18px;margin-bottom:8px;font-size:14.5px}
+.sec li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.5}
+
+/* ─── TABLE ─── */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:var(--bg2);padding:10px 14px;text-align:left;font-weight:600;color:var(--accent2);border-bottom:1px solid var(--border);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ─── TIP BOX ─── */
+.tip{background:linear-gradient(135deg,rgba(196,117,110,.08),rgba(212,165,116,.05));border:1px solid rgba(196,117,110,.15);border-radius:12px;padding:16px 20px;margin:16px 0;font-size:14px;position:relative;overflow:hidden}
+.tip::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2));border-radius:3px 0 0 3px}
+.tip strong{color:var(--accent2)}
+
+/* ─── VIDEO GRID ─── */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.vcard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;transition:all .3s}
+.vcard:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.vcard .vt{font-weight:600;font-size:14px;color:var(--text-bright);margin-bottom:6px}
+.vcard .vd{font-size:12.5px;color:var(--text-dim);margin-bottom:12px;line-height:1.5}
+.vcard a{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--rose),var(--accent));color:#fff;padding:7px 16px;border-radius:8px;font-size:12px;text-decoration:none;font-weight:600;transition:all .3s;letter-spacing:.3px}
+.vcard a:hover{transform:scale(1.03);box-shadow:0 4px 12px rgba(196,117,110,.4)}
+
+/* ─── PRACTICE ─── */
+.pbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0;position:relative;overflow:hidden;transition:border-color .3s}
+.pbox:hover{border-color:var(--gold)}
+.pbox::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(201,169,110,.06),transparent 70%);border-radius:50%}
+.pbox h4{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:16px;margin-bottom:8px;border:0;padding:0}
+.pbox h4::before{display:none}
+.pbox p{font-size:14px;color:var(--text-dim)}
+
+/* ─── FOOTER ─── */
+.footer{text-align:center;padding:60px 24px;border-top:1px solid var(--border);margin-top:40px}
+.footer-line{width:40px;height:1px;background:var(--gold);margin:0 auto 20px}
+.footer p{font-size:13px;color:var(--text-dim);margin-bottom:4px}
+.footer .fn{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--accent2);font-style:italic;margin-bottom:12px}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .ch-head{padding:18px 16px;gap:14px}
+  .ch-num{width:44px;height:44px;font-size:18px;border-radius:12px}
+  .ch-info h3{font-size:18px}
+  .ch-body{padding:0 16px}
+  .chapter.open .ch-body{padding:0 16px 24px}
+  .vgrid{grid-template-columns:1fr}
+  .hero{min-height:90vh;padding:40px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-label">Makeup Artistry Curriculum</div>
+  <h1>The Art of <em>Beauty</em></h1>
+  <div class="hero-name">— Dành riêng cho Mai Hồng Ngọc —</div>
+  <p>Giáo trình từ cơ bản đến nâng cao, kết hợp lý thuyết mỹ thuật cổ điển với kỹ thuật chuyên nghiệp hiện đại. 13 chương, hệ thống bài tập thực hành, và video hướng dẫn.</p>
+  <div class="hero-tags">
+    <span>Bridal</span><span>Editorial</span><span>Film &amp; TV</span><span>Stage</span><span>SFX</span><span>Corrective</span>
+  </div>
+  <div class="hero-scroll">Cuộn xuống</div>
+</section>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <a href="#ch0">Tổng quan</a>
+  <a href="#ch1">Màu sắc</a>
+  <a href="#ch2">Gương mặt</a>
+  <a href="#ch3">Da</a>
+  <a href="#ch4">Dụng cụ</a>
+  <a href="#ch5">Base</a>
+  <a href="#ch6">Mắt</a>
+  <a href="#ch7">Contour</a>
+  <a href="#ch8">Corrective</a>
+  <a href="#ch9">Theo dịp</a>
+  <a href="#ch10">Film</a>
+  <a href="#ch11">Thực hành</a>
+  <a href="#ch12">Sự nghiệp</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══ PHASE 1 ═══ -->
+<div class="phase"><div class="phase-line"></div><div class="phase-label">Phase 01 — Nền Tảng</div><div class="phase-line"></div></div>
+
+<!-- CH 00 -->
+<div class="chapter open" id="ch0">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">00</div>
+  <div class="ch-info"><h3>Tổng Quan & Lộ Trình</h3><p>Mindmap toàn giáo trình · 3 giai đoạn · Mục tiêu</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Bối cảnh người học</h4>
+  <ul>
+    <li><strong>Nghề nghiệp:</strong> Makeup artist đang học nghề</li>
+    <li><strong>Trình độ:</strong> Đã thực hành được — cần bổ sung nền tảng lý thuyết</li>
+    <li><strong>Mục tiêu:</strong> Tổng hợp mọi lĩnh vực: bridal, editorial, film, stage, SFX</li>
+  </ul></div>
+  <div class="sec"><h4>Lộ trình 3 giai đoạn</h4>
+  <table>
+    <tr><th>Phase</th><th>Chương</th><th>Thời gian</th><th>Mục tiêu</th></tr>
+    <tr><td>Nền tảng</td><td>01 → 05</td><td>4-6 tuần</td><td>Nắm lý thuyết, phân tích gương mặt & da</td></tr>
+    <tr><td>Kỹ thuật</td><td>06 → 08</td><td>4-6 tuần</td><td>Thành thạo mắt, contour, corrective</td></tr>
+    <tr><td>Chuyên sâu</td><td>09 → 12</td><td>4-8 tuần</td><td>Makeup theo dịp, film, portfolio</td></tr>
+  </table></div>
+  <div class="tip"><strong>So với giáo trình cũ:</strong> Đã gộp "Tư duy nghề + Sự nghiệp" thành 1 chương cuối. Tách "Mắt nâng cao" riêng vì đây là kỹ thuật then chốt. Thêm chương "Film/Camera" — rất thực tiễn cho cả hai vợ chồng.</div>
+</div></div>
+
+<!-- CH 01 -->
+<div class="chapter" id="ch1">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">01</div>
+  <div class="ch-info"><h3>Lý Thuyết Màu Sắc</h3><p>Vòng màu · Màu bổ sung · Undertone · 4 phương pháp xác định</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Vòng Màu & Màu Bổ Sung</h4>
+  <table>
+    <tr><th>Màu corrector</th><th>Triệt tiêu</th><th>Ứng dụng makeup</th></tr>
+    <tr><td>🟢 Xanh lá</td><td>Đỏ</td><td>Mụn, rosacea, mẩn đỏ, cháy nắng</td></tr>
+    <tr><td>🍑 Đào</td><td>Xanh-tím (da sáng)</td><td>Quầng thâm trên da sáng</td></tr>
+    <tr><td>🟠 Cam</td><td>Xanh-tím (da tối)</td><td>Quầng thâm trên da trung bình → tối</td></tr>
+    <tr><td>🟡 Vàng</td><td>Tím</td><td>Vết bầm, tĩnh mạch</td></tr>
+    <tr><td>🟣 Lavender</td><td>Vàng/sạm</td><td>Da sạm, ám vàng</td></tr>
+  </table></div>
+  <div class="sec"><h4>Undertone — 3 tông da ngầm</h4>
+  <ul>
+    <li><strong>Warm (ấm):</strong> Da ngả vàng, đào, golden · Gân tay xanh lá · Hợp vàng</li>
+    <li><strong>Cool (lạnh):</strong> Da ngả hồng, đỏ, xanh · Gân tay xanh dương/tím · Hợp bạc</li>
+    <li><strong>Neutral:</strong> Pha cả hai · Gân tay xanh lá + xanh dương · Hợp cả vàng và bạc</li>
+  </ul>
+  <div class="tip"><strong>Quy tắc quan trọng nhất:</strong> Undertone ≠ Độ sáng da. Da đen có thể cool-toned, da trắng có thể warm-toned. Luôn match foundation theo undertone TRƯỚC, depth SAU.</div></div>
+  <div class="sec"><h4>4 cách xác định Undertone</h4>
+  <ul>
+    <li><strong>Vein Test:</strong> Gân cổ tay dưới ánh sáng tự nhiên → xanh lá (warm), xanh dương/tím (cool)</li>
+    <li><strong>White Paper Test:</strong> Giấy trắng cạnh mặt → da ám vàng (warm) hay hồng (cool)?</li>
+    <li><strong>Jewelry Test:</strong> Vàng flatters warm, bạc flatters cool</li>
+    <li><strong>Jawline Test:</strong> Kiểm tra ở đường hàm — ít bị ảnh hưởng bởi nắng nhất</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Color Theory for MUA</div><div class="vd">Lisa Eldridge — Color wheel ứng dụng vào makeup chuyên nghiệp</div><a href="https://www.youtube.com/results?search_query=lisa+eldridge+color+theory+makeup" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Xác định Undertone</div><div class="vd">Robert Welsh — Cách xác định chính xác nhất</div><a href="https://www.youtube.com/results?search_query=robert+welsh+how+to+find+undertone" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 02 -->
+<div class="chapter" id="ch2">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">02</div>
+  <div class="ch-info"><h3>Phân Tích Cấu Trúc Gương Mặt</h3><p>Rule of Thirds · Rule of Fifths · Tỉ lệ vàng · 7 dạng khuôn mặt</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Rule of Thirds — Quy tắc chia 3 (Da Vinci)</h4>
+  <p>Chia khuôn mặt thành 3 phần ngang bằng nhau: Chân tóc → Lông mày (trán) | Lông mày → Chân mũi (mắt & mũi) | Chân mũi → Cằm (miệng & cằm)</p>
+  <div class="tip"><strong>Đọc khuyết điểm:</strong> 1/3 trên dài = trán cao → contour chân tóc · 1/3 giữa dài = mũi dài → shadow đầu mũi · 1/3 dưới dài = cằm dài → shadow dưới cằm</div></div>
+  <div class="sec"><h4>Rule of Fifths — Quy tắc chia 5</h4>
+  <p>Chia chiều ngang thành 5 phần bằng nhau. Chiều rộng 1 mắt = khoảng cách 2 mắt = chiều rộng chân mũi (lý tưởng).</p>
+  <ul>
+    <li>Mắt gần nhau → trang điểm mở rộng ra ngoài</li>
+    <li>Mắt xa nhau → trang điểm tập trung vào trong</li>
+    <li>Mũi rộng hơn khoảng cách mắt → contour 2 bên mũi</li>
+  </ul></div>
+  <div class="sec"><h4>7 Dạng Khuôn Mặt — Nhận diện & Sửa</h4>
+  <table>
+    <tr><th>Dạng</th><th>Nhận diện</th><th>Contour</th><th>Highlight</th></tr>
+    <tr><td><strong>Oval</strong></td><td>Dài hơn rộng ~1.5x, cân đối</td><td>Nhẹ dưới gò má</td><td>Trung tâm mặt</td></tr>
+    <tr><td><strong>Tròn</strong></td><td>Dài ≈ rộng, góc mềm</td><td>Thái dương, gò má→hàm</td><td>Trung tâm trán, mũi, cằm</td></tr>
+    <tr><td><strong>Vuông</strong></td><td>Hàm angular, rộng</td><td>Góc trán + góc hàm</td><td>Trung tâm mặt</td></tr>
+    <tr><td><strong>Chữ nhật</strong></td><td>Dài >> rộng</td><td>Trán trên + dưới cằm</td><td>Gò má, thái dương</td></tr>
+    <tr><td><strong>Trái tim</strong></td><td>Trán rộng, cằm nhọn</td><td>2 bên trán, thái dương</td><td>Cằm, dưới mắt</td></tr>
+    <tr><td><strong>Kim cương</strong></td><td>Gò má rộng nhất</td><td>Dưới gò má</td><td>Trán, cằm, hàm</td></tr>
+    <tr><td><strong>Tam giác</strong></td><td>Hàm rộng nhất</td><td>Dọc đường hàm</td><td>Trán, thái dương</td></tr>
+  </table></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Face Shape Analysis</div><div class="vd">Wayne Goss — Phân tích khuôn mặt chuyên nghiệp</div><a href="https://www.youtube.com/results?search_query=wayne+goss+face+shape+contour+guide" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Golden Ratio & Face</div><div class="vd">Tỉ lệ vàng ứng dụng trong makeup</div><a href="https://www.youtube.com/results?search_query=golden+ratio+face+makeup+proportions+analysis" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 03 -->
+<div class="chapter" id="ch3">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">03</div>
+  <div class="ch-info"><h3>Phân Tích Da & Skincare Prep</h3><p>4 loại da · Quy trình 8 bước · 5 loại primer</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>4 Loại da & cách xử lý</h4>
+  <table>
+    <tr><th>Loại</th><th>Đặc điểm</th><th>Prep & Foundation</th></tr>
+    <tr><td><strong>Da dầu</strong></td><td>Bóng T-zone, lỗ chân lông to</td><td>Primer mattifying · Foundation oil-free · Powder kỹ</td></tr>
+    <tr><td><strong>Da khô</strong></td><td>Bong tróc, căng</td><td>Moisturizer đậm · Primer hydrating · Foundation dewy</td></tr>
+    <tr><td><strong>Hỗn hợp</strong></td><td>T-zone dầu, má khô</td><td>Primer theo vùng · Foundation satin</td></tr>
+    <tr><td><strong>Nhạy cảm</strong></td><td>Dễ đỏ, kích ứng</td><td>Hypoallergenic · Fragrance-free · Patch test trước</td></tr>
+  </table></div>
+  <div class="sec"><h4>Skincare Prep — 8 bước chuẩn</h4>
+  <ul>
+    <li><strong>1. Rửa mặt</strong> — Sữa rửa dịu nhẹ</li>
+    <li><strong>2. Toner</strong> — Cân bằng pH, không cồn</li>
+    <li><strong>3. Serum</strong> — HA (cấp ẩm) hoặc Vitamin C (sáng)</li>
+    <li><strong>4. Kem mắt</strong> — Chống creasing concealer</li>
+    <li><strong>5. Kem dưỡng</strong> — Đợi 2-3 phút cho thấm</li>
+    <li><strong>6. SPF 30+</strong> — TRÁNH physical SPF cho chụp ảnh (white flashback)</li>
+    <li><strong>7. Son dưỡng</strong> — Bôi sớm</li>
+    <li><strong>8. Primer</strong> — Bước cuối skincare, bước đầu makeup</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Skin Prep Pro</div><div class="vd">Hung Vanngo — Celebrity MUA skincare before makeup</div><a href="https://www.youtube.com/results?search_query=hung+vanngo+skin+prep+before+makeup" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 04 -->
+<div class="chapter" id="ch4">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">04</div>
+  <div class="ch-info"><h3>Sản Phẩm & Dụng Cụ</h3><p>Foundation types · 14 loại cọ · Beauty sponge · Kit building</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Foundation — Phân loại</h4>
+  <ul>
+    <li><strong>Finish:</strong> Matte · Dewy · Satin · Natural/skin-like</li>
+    <li><strong>Coverage:</strong> Sheer (tinted moisturizer) · Light-Medium (BB/CC) · Medium (liquids) · Full (cream)</li>
+    <li><strong>Match:</strong> Test đường hàm → Ánh sáng tự nhiên → Đợi 10 phút → Match undertone trước, depth sau</li>
+  </ul></div>
+  <div class="sec"><h4>14 Loại cọ thiết yếu</h4>
+  <table>
+    <tr><th>Cọ</th><th>Dùng cho</th><th>Cọ</th><th>Dùng cho</th></tr>
+    <tr><td>Foundation Brush</td><td>Kem/lỏng nền</td><td>Eyeshadow Shader</td><td>Đắp phấn mắt</td></tr>
+    <tr><td>Powder Brush</td><td>Phấn phủ</td><td>Blending Brush</td><td>Blend crease</td></tr>
+    <tr><td>Concealer Brush</td><td>Che khuyết điểm</td><td>Pencil Brush</td><td>Chi tiết, mí dưới</td></tr>
+    <tr><td>Contour Brush</td><td>Tạo khối</td><td>Angled Liner</td><td>Gel liner, brow</td></tr>
+    <tr><td>Blush Brush</td><td>Phấn má</td><td>Lip Brush</td><td>Son chính xác</td></tr>
+    <tr><td>Fan Brush</td><td>Highlight, phủi</td><td>Kabuki</td><td>Buff, mineral</td></tr>
+    <tr><td>Setting Brush</td><td>Phấn mắt, baking</td><td>Spoolie</td><td>Brow, mi</td></tr>
+  </table></div>
+  <div class="sec"><h4>Beauty Sponge</h4>
+  <ul>
+    <li>Luôn dùng <strong>ƯỚT</strong> (ngâm + vắt ráo) — khô sẽ hút hết product</li>
+    <li>Bouncing/stippling — KHÔNG BAO GIỜ kéo</li>
+    <li>Đầu nhọn: concealer, mắt · Thân tròn: foundation, blend</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Brushes Explained</div><div class="vd">Từng loại cọ và cách sử dụng đúng</div><a href="https://www.youtube.com/results?search_query=makeup+brushes+explained+beginner+guide+MUA" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Brush vs Sponge vs Fingers</div><div class="vd">So sánh 3 cách apply foundation</div><a href="https://www.youtube.com/results?search_query=foundation+brush+vs+sponge+vs+fingers+comparison" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 05 -->
+<div class="chapter" id="ch5">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">05</div>
+  <div class="ch-info"><h3>Base Makeup — Kỹ Thuật Nền</h3><p>Color correction · Concealer · Setting · Baking · Thứ tự chuẩn</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Thứ tự áp dụng chuẩn</h4>
+  <p>Skincare → Primer → Color Corrector → Foundation → Concealer → Setting Powder → Contour & Highlight → Blush & Bronzer → Brows → Mắt → Môi → Setting Spray</p></div>
+  <div class="sec"><h4>Baking — Kỹ thuật khóa</h4>
+  <ul>
+    <li>Đắp dày phấn translucent lên vùng đã concealer (dưới mắt, highlight zones)</li>
+    <li>Đợi 5-10 phút — nhiệt cơ thể "nấu chảy" sản phẩm</li>
+    <li>Phủi bớt bằng cọ fluffy</li>
+    <li>Kết quả: không crease, sáng, khóa chặt suốt ngày</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Color Correction</div><div class="vd">Hướng dẫn từng màu corrector</div><a href="https://www.youtube.com/results?search_query=color+correction+makeup+tutorial+beginner+green+peach+orange" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Baking Technique</div><div class="vd">Baking chuyên nghiệp step-by-step</div><a href="https://www.youtube.com/results?search_query=baking+technique+makeup+concealer+tutorial+pro" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- ═══ PHASE 2 ═══ -->
+<div class="phase"><div class="phase-line"></div><div class="phase-label">Phase 02 — Kỹ Thuật</div><div class="phase-line"></div></div>
+
+<!-- CH 06 -->
+<div class="chapter" id="ch6">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">06</div>
+  <div class="ch-info"><h3>Mắt Nâng Cao — Eye Mastery</h3><p>10 dạng mắt · Smoky · Cut crease · Winged liner · Brow mapping</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>10 Dạng Mắt & Corrective</h4>
+  <table>
+    <tr><th>Dạng</th><th>Mục tiêu</th><th>Cách sửa</th></tr>
+    <tr><td><strong>Almond</strong></td><td>Duy trì</td><td>Đa năng — hầu hết kỹ thuật đều hợp</td></tr>
+    <tr><td><strong>Tròn</strong></td><td>Kéo dài</td><td>Dark outer V + winged liner + smudge lower outer</td></tr>
+    <tr><td><strong>Hooded</strong></td><td>Tạo crease</td><td>Trang điểm MỞ MẮT · Blend trên fold · Tightline</td></tr>
+    <tr><td><strong>Monolid</strong></td><td>Chiều sâu</td><td>Gradient đậm→nhạt từ lash line lên · Smoky</td></tr>
+    <tr><td><strong>Downturned</strong></td><td>Nâng</td><td>Wing hướng LÊN · Dark upper outer · Tránh dark lower outer</td></tr>
+    <tr><td><strong>Close-set</strong></td><td>Mở rộng</td><td>Shimmer inner · Dark outer · Extend ra ngoài</td></tr>
+    <tr><td><strong>Wide-set</strong></td><td>Thu hẹp</td><td>Dark inner half · Liner inner corner · Không extend</td></tr>
+    <tr><td><strong>Deep-set</strong></td><td>Đưa ra</td><td>Shimmer toàn lid · Highlight inner + brow bone</td></tr>
+    <tr><td><strong>Protruding</strong></td><td>Đẩy vào</td><td>Matte medium-dark lid · Dark crease · Không shimmer</td></tr>
+    <tr><td><strong>Small</strong></td><td>Phóng to</td><td>Shimmer center · Nude waterline · Thin liner · Curl lashes</td></tr>
+  </table></div>
+  <div class="sec"><h4>Smoky Eye — 6 bước</h4>
+  <ul>
+    <li>1. Medium shade toàn lid → 2. Darker outer + crease, blend outward</li>
+    <li>3. Darkest sát lash line, blend lên → 4. Highlight inner corner + brow bone</li>
+    <li>5. Dark pencil waterline → 6. Build intensity TỪ TỪ</li>
+  </ul></div>
+  <div class="sec"><h4>Cut Crease — 6 bước</h4>
+  <ul>
+    <li>1. Transition shade crease → 2. Deepen crease đậm hơn</li>
+    <li>3. Concealer lên lid (dưới crease) — "cắt" sắc nét</li>
+    <li>4. Pat shimmer lên concealer trước khi khô → 5. Blend nhẹ mép</li>
+    <li>6. Winged liner hoàn thiện</li>
+  </ul></div>
+  <div class="sec"><h4>Winged Liner — 5 bước</h4>
+  <ul>
+    <li>1. Wing TRƯỚC — từ đuôi mắt theo góc lower lash hướng đuôi brow</li>
+    <li>2. Nối đầu wing về lash line → 3. Fill tam giác</li>
+    <li>4. Kẻ dọc lash line: dày ngoài, mỏng trong</li>
+    <li>5. <strong>Hooded eyes:</strong> kẻ khi MỞ MẮT nhìn thẳng gương!</li>
+  </ul></div>
+  <div class="sec"><h4>Brow Mapping — 3 điểm chuẩn</h4>
+  <ul>
+    <li><strong>Đầu:</strong> Thẳng đứng từ cánh mũi</li>
+    <li><strong>Đỉnh arch:</strong> Từ cánh mũi qua tâm mống mắt</li>
+    <li><strong>Đuôi:</strong> Từ cánh mũi qua đuôi mắt</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Smoky Eye</div><div class="vd">Từ nhẹ đến đậm, mọi dạng mắt</div><a href="https://www.youtube.com/results?search_query=smoky+eye+tutorial+step+by+step+beginner+to+pro" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Cut Crease</div><div class="vd">Cho hooded, monolid, almond</div><a href="https://www.youtube.com/results?search_query=cut+crease+eyeshadow+tutorial+step+by+step" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Winged Liner</div><div class="vd">Mọi dạng mắt kể cả hooded</div><a href="https://www.youtube.com/results?search_query=winged+eyeliner+tutorial+every+eye+shape+hooded" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Brow Mapping</div><div class="vd">Đo và vẽ lông mày chuẩn tỉ lệ</div><a href="https://www.youtube.com/results?search_query=brow+mapping+tutorial+professional+technique" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 07 -->
+<div class="chapter" id="ch7">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">07</div>
+  <div class="ch-info"><h3>Contouring & Highlighting Nâng Cao</h3><p>Nguyên lý chiaroscuro · 7 dạng mũi · Lip techniques · Blush placement</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Nguyên lý vàng — Chiaroscuro (Da Vinci)</h4>
+  <ul>
+    <li><strong>HIGHLIGHT</strong> → đưa ra trước, làm to/nổi hơn</li>
+    <li><strong>SHADOW</strong> → đẩy vào, làm nhỏ/khuất hơn</li>
+    <li><strong>BLEND</strong> → chuyển tiếp tự nhiên, vô hình</li>
+  </ul></div>
+  <div class="sec"><h4>Nose Contouring — 7 dạng mũi</h4>
+  <table>
+    <tr><th>Dạng</th><th>Kỹ thuật</th></tr>
+    <tr><td><strong>Rộng/bẹt</strong></td><td>2 đường shadow thẳng 2 bên (hẹp hơn thật) · Highlight center</td></tr>
+    <tr><td><strong>Dài</strong></td><td>Shadow ĐẦU mũi · Highlight sống chỉ đến giữa</td></tr>
+    <tr><td><strong>Ngắn/hếch</strong></td><td>Highlight TOÀN BỘ sống · Không shadow đầu mũi</td></tr>
+    <tr><td><strong>Đầu tròn</strong></td><td>Shadow 2 bên ĐẦU (không sống) · Highlight center sống</td></tr>
+    <tr><td><strong>Cong/lệch</strong></td><td>BỎ QUA hình thật — vẽ 2 đường THẲNG nơi muốn · Highlight thẳng giữa</td></tr>
+    <tr><td><strong>Có gù</strong></td><td>Shadow trên gù · Highlight trên + dưới gù (skip gù)</td></tr>
+    <tr><td><strong>Tam giác</strong></td><td>Shadow cánh mũi/đầu · Highlight sống để kéo chú ý lên</td></tr>
+  </table></div>
+  <div class="sec"><h4>Lip Techniques</h4>
+  <ul>
+    <li><strong>Overlining:</strong> Chỉ overline GIỮA môi (1-2mm) · Giữ nguyên góc tự nhiên</li>
+    <li><strong>Ombré:</strong> Liner đậm viền ngoài → son nhạt giữa → press blend → gloss giữa dưới</li>
+    <li><strong>Long-lasting:</strong> Liner toàn môi → son → thấm → son lại → powder qua tissue</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Nose Contour 7 Types</div><div class="vd">Wayne Goss — Contour mũi mọi dạng</div><a href="https://www.youtube.com/results?search_query=wayne+goss+nose+contour+every+nose+shape" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Ombré Lips</div><div class="vd">Kỹ thuật gradient lips tạo chiều sâu</div><a href="https://www.youtube.com/results?search_query=ombre+lips+tutorial+step+by+step+fuller" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 08 -->
+<div class="chapter" id="ch8">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">08</div>
+  <div class="ch-info"><h3>Corrective Makeup Nâng Cao</h3><p>Công thức phổ quát · Jawline · Forehead · Chin · Asymmetry</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Công thức phổ quát — ghi nhớ duy nhất</h4>
+  <table>
+    <tr><th>Vấn đề</th><th>Giải pháp</th></tr>
+    <tr><td>Quá rộng/to</td><td><strong>SHADOW</strong> lên vùng đó</td></tr>
+    <tr><td>Quá hẹp/nhỏ</td><td><strong>HIGHLIGHT</strong> lên vùng đó</td></tr>
+    <tr><td>Quá dài</td><td>SHADOW 2 đầu</td></tr>
+    <tr><td>Quá ngắn</td><td>HIGHLIGHT dọc chiều dài</td></tr>
+    <tr><td>Bất đối xứng</td><td>Shadow thêm bên LỚN · Highlight thêm bên NHỎ</td></tr>
+    <tr><td>Sai vị trí</td><td>Vẽ lại bằng product ở nơi BẠN MUỐN</td></tr>
+  </table></div>
+  <div class="sec"><h4>Jawline & Chin</h4>
+  <ul>
+    <li><strong>Hàm rộng:</strong> Contour dọc hàm, focus góc · Blend xuống cổ</li>
+    <li><strong>Hàm yếu:</strong> Highlight dọc hàm · Contour DƯỚI hàm</li>
+    <li><strong>Double chin:</strong> Contour dưới hàm + trên cằm đôi · Highlight chính hàm</li>
+    <li><strong>Cằm thụt:</strong> Highlight mũi + đầu cằm</li>
+    <li><strong>Cằm dài:</strong> Contour đầu cằm · Highlight gò má + môi trên</li>
+  </ul></div>
+  <div class="sec"><h4>Trán</h4>
+  <ul>
+    <li><strong>Cao/to:</strong> Contour chân tóc blend vào tóc</li>
+    <li><strong>Thấp/nhỏ:</strong> Highlight giữa trán · Brow phẳng hơn</li>
+    <li><strong>Rộng:</strong> Contour thái dương + 2 bên</li>
+    <li><strong>Hẹp:</strong> Highlight thái dương · Extend brow ra</li>
+  </ul></div>
+  <div class="sec"><h4>Asymmetry — Bất đối xứng</h4>
+  <ul>
+    <li><strong>Brow không đều:</strong> Bên CAO làm chuẩn → fill bên thấp lên match</li>
+    <li><strong>Mắt không đều:</strong> Mắt nhỏ: crease shadow CAO hơn, liner dày hơn</li>
+    <li><strong>Môi không đều:</strong> Overline bên MỎNG · Vẽ lại cupid's bow cân đối</li>
+    <li><strong>Gò má không đều:</strong> Highlight bên kém nổi · Contour nhiều bên nổi</li>
+  </ul>
+  <div class="tip"><strong>Nhớ:</strong> Mọi khuôn mặt đều bất đối xứng — đó là BÌNH THƯỜNG. Overcorrection trông tệ hơn asymmetry ban đầu. Mục tiêu: giảm asymmetry RÕ RỆT, không phải đạt hoàn hảo.</div></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Corrective Masterclass</div><div class="vd">Sửa asymmetry mắt, mũi, môi, hàm</div><a href="https://www.youtube.com/results?search_query=corrective+makeup+asymmetrical+face+professional" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- ═══ PHASE 3 ═══ -->
+<div class="phase"><div class="phase-line"></div><div class="phase-label">Phase 03 — Chuyên Sâu</div><div class="phase-line"></div></div>
+
+<!-- CH 09 -->
+<div class="chapter" id="ch9">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">09</div>
+  <div class="ch-info"><h3>Makeup Theo Dịp</h3><p>Bridal · Editorial · Bodybuilding · SFX overview</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Bridal Makeup — Checklist</h4>
+  <ul>
+    <li>Long-lasting 10-16 giờ · Waterproof formulas · Trial 1-2 tháng trước</li>
+    <li>Primer → Foundation WP → Concealer → Baking → WP mascara + liner</li>
+    <li>Lip liner + transfer-proof lipstick → Setting spray nhiều lớp</li>
+    <li>Touch-up kit: powder, son, blotting papers, bobby pins</li>
+  </ul></div>
+  <div class="sec"><h4>Editorial / Fashion</h4>
+  <ul>
+    <li>Phá bỏ quy tắc — sáng tạo không giới hạn</li>
+    <li>Graphic liner · Monochromatic · Glass skin · Avant-garde</li>
+    <li>Glitter, gems, metallic, wet look, textured</li>
+  </ul></div>
+  <div class="sec"><h4>Bodybuilding Stage</h4>
+  <ul>
+    <li>Competition tan 2-3 coats — TỐI HƠN RẤT NHIỀU so với bạn nghĩ</li>
+    <li>Exfoliate 2-3 ngày trước → Shave → Base coats → Touch-up sáng show</li>
+    <li>Glaze/Oil trước khi lên sân khấu · Face: natural, healthy, defined</li>
+  </ul></div>
+  <div class="sec"><h4>SFX — Tổng quan</h4>
+  <ul>
+    <li><strong>Wounds:</strong> Scar wax, fake blood, stipple sponge, cream paints</li>
+    <li><strong>Aging:</strong> Highlight/shadow nếp nhăn, latex, liver spots</li>
+    <li><strong>Prosthetics:</strong> Foam latex, silicone, gelatin — adhesive → blend edges → paint</li>
+    <li><strong>Safety:</strong> Patch test 24-48h · Ventilation · Remover sẵn sàng</li>
+  </ul></div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Bridal Full Tutorial</div><div class="vd">Long-lasting bridal look hoàn chỉnh</div><a href="https://www.youtube.com/results?search_query=bridal+makeup+tutorial+long+lasting+step+by+step+2024" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 Editorial Looks</div><div class="vd">Avant-garde & creative editorial</div><a href="https://www.youtube.com/results?search_query=editorial+makeup+tutorial+creative+avant+garde" target="_blank">▶ Xem YouTube</a></div>
+    <div class="vcard"><div class="vt">🎬 SFX Wounds</div><div class="vd">Vết thương giả cho phim ngắn</div><a href="https://www.youtube.com/results?search_query=sfx+makeup+wounds+beginners+tutorial+film" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 10 -->
+<div class="chapter" id="ch10">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">10</div>
+  <div class="ch-info"><h3>Makeup cho Film, TV & Camera</h3><p>HD rules · Lighting · Monitor check · Liên kết DaVinci Resolve</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Quy tắc HD/Camera</h4>
+  <ul>
+    <li>HD phóng đại MỌI THỨ — texture, powder, harsh lines</li>
+    <li><strong>MONITOR thắng, không phải gương</strong> — luôn check trên camera</li>
+    <li>Nhẹ tay hơn everyday · Blend ám ảnh · Neutral tones chụp đẹp nhất</li>
+    <li>TRÁNH SPF physical (zinc/titanium) — white flashback</li>
+  </ul></div>
+  <div class="sec"><h4>Xử lý theo loại ánh sáng</h4>
+  <table>
+    <tr><th>Đèn</th><th>Nhiệt độ</th><th>Giải pháp</th></tr>
+    <tr><td>Tungsten</td><td>3200K warm</td><td>Base cool hơn một chút</td></tr>
+    <tr><td>Daylight</td><td>5600K</td><td>Match bình thường</td></tr>
+    <tr><td>LED</td><td>Biến đổi</td><td>Bắt buộc test trên camera</td></tr>
+    <tr><td>Fluorescent</td><td>—</td><td>Tăng contour/blush definition</td></tr>
+    <tr><td>High-key</td><td>Sáng đều</td><td>Subtle, ít contour</td></tr>
+    <tr><td>Low-key</td><td>Dramatic</td><td>Contour mạnh, definition rõ</td></tr>
+  </table></div>
+  <div class="tip"><strong>🎬 Kết nối DaVinci Resolve:</strong> Makeup tốt = ít skin smoothing post, color correction starting point tốt hơn, skin tone matching dễ hơn giữa shots. Foundation match undertone = color separation tốt hơn trong qualifier/HSL. Nghĩ makeup như "pre-grade" — balance "skin node" trước khi camera capture.</div>
+  <div class="vgrid">
+    <div class="vcard"><div class="vt">🎬 Film/TV Makeup Pro</div><div class="vd">Makeup cho camera HD chuyên nghiệp</div><a href="https://www.youtube.com/results?search_query=film+tv+makeup+tutorial+hd+camera+professional" target="_blank">▶ Xem YouTube</a></div>
+  </div>
+</div></div>
+
+<!-- CH 11 -->
+<div class="chapter" id="ch11">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">11</div>
+  <div class="ch-info"><h3>Bài Tập Thực Hành</h3><p>8 bài tập từ cơ bản đến nâng cao · Có chỉ dẫn cụ thể</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="pbox"><h4>🎯 Bài 1 — Phân tích khuôn mặt</h4><p>Chụp ảnh trực diện, không makeup, tóc gọn. Xác định: dạng mặt, thirds, fifths, dạng mắt, mũi, môi. Ghi chú asymmetries. <em>(Ch.02)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 2 — Color Correction A/B</h4><p>Nửa mặt: color correct quầng thâm + blemishes. Nửa kia: chỉ concealer. So sánh. Chụp ảnh. <em>(Ch.01 + 05)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 3 — Foundation Match</h4><p>Thử 3 shades trên jawline. Chọn match nhất. Full face. Check 3 ánh sáng: tự nhiên, đèn phòng, flash. <em>(Ch.03 + 05)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 4 — Contour theo dạng mặt</h4><p>Áp dụng contour + highlight cho dạng mặt CỦA BẠN. Chụp trước/sau. Sau đó thử trên 1 người KHÁC dạng mặt. <em>(Ch.07)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 5 — Eye Trio</h4><p>3 look trên cùng 1 người: Natural → Smoky → Cut Crease. Chụp ảnh từng look. So sánh blend quality. <em>(Ch.06)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 6 — Winged Liner Challenge</h4><p>Thử cả 3 tools: liquid pen, gel + brush, pencil. So sánh control. Hooded eyes: kẻ MỞ MẮT. <em>(Ch.06)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 7 — Corrective Full Face</h4><p>Phân tích 1 người: liệt kê điểm cần correct → Lập kế hoạch highlight/shadow → Thực hiện → Before/after + camera check. <em>(Ch.08)</em></p></div>
+  <div class="pbox"><h4>🎯 Bài 8 — Bridal Complete</h4><p>Full bridal từ skincare → finish. Tests: waterproof (xịt nước), longevity (check 4-6h sau), camera (flash + video). <em>(Ch.09 + 10)</em></p></div>
+</div></div>
+
+<!-- CH 12 -->
+<div class="chapter" id="ch12">
+<div class="ch-head" onclick="tog(this)">
+  <div class="ch-num">12</div>
+  <div class="ch-info"><h3>Tư Duy Nghề & Sự Nghiệp</h3><p>Aesthetic thinking · Hygiene · Kit · Portfolio · Social media</p></div>
+  <span class="ch-arrow">▾</span>
+</div>
+<div class="ch-body">
+  <div class="sec"><h4>Tư duy Aesthetic</h4>
+  <ul>
+    <li>Mỗi khuôn mặt là một tác phẩm — phân tích trước, vẽ sau</li>
+    <li>Hiểu bối cảnh: ai? ở đâu? ánh sáng? chụp ảnh hay video? bao lâu?</li>
+    <li>Theo dõi: Lisa Eldridge, Pat McGrath, Hung Vanngo, Sam Chapman, Wayne Goss</li>
+  </ul></div>
+  <div class="sec"><h4>Hygiene — Không thương lượng</h4>
+  <ul>
+    <li>Rửa tay trước mỗi client · Không double-dip · Dùng palette + spatula</li>
+    <li>Sanitize tools (brush cleaner, 70% alcohol) · Disposable wands</li>
+    <li>Không thổi cọ · Móng ngắn · Tóc gọn</li>
+    <li>Mascara thay 3 tháng · Liquid products 6-12 tháng</li>
+  </ul></div>
+  <div class="sec"><h4>Kit Building — Brands</h4>
+  <ul>
+    <li><strong>Film/Pro:</strong> MAC, MAKE UP FOR EVER, Kryolan, Ben Nye, RCMA</li>
+    <li><strong>Luxury:</strong> Charlotte Tilbury, Pat McGrath, NARS</li>
+    <li><strong>Budget:</strong> NYX, Maybelline, L'Oréal, e.l.f.</li>
+    <li><strong>SFX:</strong> Kryolan, Ben Nye, Skin Illustrator, Smooth-On</li>
+  </ul></div>
+  <div class="sec"><h4>Portfolio & Social</h4>
+  <ul>
+    <li>Before/after mỗi client (xin phép) · Ánh sáng tốt, background sạch</li>
+    <li>Instagram/TikTok: process videos, before/after, tutorials ngắn</li>
+    <li>Đa dạng: nhiều loại da, tuổi, dạng mặt, phong cách</li>
+  </ul></div>
+</div></div>
+
+</div><!-- /.container -->
+
+<div class="footer">
+  <div class="footer-line"></div>
+  <div class="fn">Mai Hồng Ngọc</div>
+  <p>Giáo Trình Makeup Artistry — Basic to Advanced</p>
+  <p style="margin-top:12px;font-size:11px;letter-spacing:1px;text-transform:uppercase">Bridal · Editorial · Film/TV · Stage · SFX · Corrective</p>
+</div>
+
+<script>
+function tog(el){
+  const ch=el.closest('.chapter');
+  const wasOpen=ch.classList.contains('open');
+  ch.classList.toggle('open');
+  if(!wasOpen){ch.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+// Scroll-aware nav highlight
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+      const a=document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  })
+},{threshold:.2,rootMargin:'-80px 0px -60% 0px'});
+document.querySelectorAll('.chapter').forEach(c=>obs.observe(c));
+</script>
+</body>
+</html>
